@@ -1,0 +1,322 @@
+{
+  "entities": {
+    "Booking": {
+      "title": "Booking",
+      "description": "A digital bus ticket booking created by a passenger and managed by the bus owner.",
+      "type": "object",
+      "properties": {
+        "pnr": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^SGK-[0-9]{6}$"
+        },
+        "transactionId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending_confirmation",
+            "confirmed",
+            "cancel_requested",
+            "cancelled"
+          ]
+        },
+        "bookedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "confirmedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "cancelRequestedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "cancelledAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "refundAmount": {
+          "type": "number"
+        },
+        "refundStatus": {
+          "type": "string",
+          "enum": ["none", "pending", "processed"]
+        },
+        "busId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "busName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "serviceCode": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "registrationNumber": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "categoryLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "from": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "to": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "journeyDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "departureTime": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "arrivalTime": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "boardingPoint": {
+          "type": "object"
+        },
+        "droppingPoint": {
+          "type": "object"
+        },
+        "seats": {
+          "type": "array"
+        },
+        "passengers": {
+          "type": "array"
+        },
+        "contactPhone": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[6-9][0-9]{9}$"
+        },
+        "contactEmail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["upi", "card", "netbanking", "cash"]
+        },
+        "paymentDetailLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "fare": {
+          "type": "object"
+        },
+        "smsOptIn": {
+          "type": "boolean"
+        },
+        "smsNotificationRef": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "lastEmailEvent": {
+          "type": "string",
+          "enum": ["confirmed", "cancelled", "boarded", "completed"]
+        },
+        "lastEmailSentAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "lastEmailDeliveryMode": {
+          "type": "string",
+          "enum": ["gmail", "smtp", "simulated"]
+        },
+        "lastEmailRef": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "rideStatus": {
+          "type": "string",
+          "enum": ["not_boarded", "boarded", "completed"]
+        },
+        "boardedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "rideCompletedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "scanCount": {
+          "type": "number"
+        },
+        "luggageTags": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "pnr",
+        "transactionId",
+        "status",
+        "bookedAt",
+        "busId",
+        "busName",
+        "serviceCode",
+        "registrationNumber",
+        "categoryLabel",
+        "from",
+        "to",
+        "journeyDate",
+        "departureTime",
+        "arrivalTime",
+        "boardingPoint",
+        "droppingPoint",
+        "seats",
+        "passengers",
+        "contactPhone",
+        "contactEmail",
+        "paymentMethod",
+        "paymentDetailLabel",
+        "fare"
+      ]
+    },
+    "TripSeats": {
+      "title": "TripSeats",
+      "description": "Public real-time seat occupancy list for a specific bus and journey date (contains zero PII).",
+      "type": "object",
+      "properties": {
+        "busId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "journeyDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "occupiedSeats": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "maxLength": 40
+        }
+      },
+      "required": ["busId", "journeyDate", "occupiedSeats", "updatedAt"]
+    },
+    "FoodOrder": {
+      "title": "FoodOrder",
+      "description": "Onboard refreshment order placed by a passenger during a bus journey using their phone, seat number, and bus number.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^FD-[0-9]{6}$"
+        },
+        "pnr": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "passengerName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "passengerPhone": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[6-9][0-9]{9}$"
+        },
+        "passengerEmail": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "seatNumber": {
+          "type": "string",
+          "maxLength": 15
+        },
+        "busNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "busName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "journeyDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "items": {
+          "type": "array"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cash", "upi"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["paid_upi", "cash_on_delivery"]
+        },
+        "upiRef": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ordered", "delivered"]
+        },
+        "orderedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "deliveredAt": {
+          "type": "string",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "orderId",
+        "passengerName",
+        "passengerPhone",
+        "seatNumber",
+        "busNumber",
+        "busName",
+        "journeyDate",
+        "items",
+        "totalAmount",
+        "status",
+        "orderedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/bookings/{pnr}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Stores passenger bus bookings with owner confirmation, cancellation, and conductor QR boarding/completion lifecycle."
+    },
+    "/trip_seats/{tripKey}": {
+      "schema": { "$ref": "#/entities/TripSeats" },
+      "description": "Public seat occupancy records per busId and journeyDate for real-time cross-device seat updates."
+    },
+    "/food_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/FoodOrder" },
+      "description": "Stores onboard food orders linked to passenger phone, seat number, and bus registration number for owner delivery tracking."
+    }
+  }
+}

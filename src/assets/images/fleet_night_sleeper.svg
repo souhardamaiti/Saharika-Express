@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Sagarika Express Volvo 9600 Overnight Sleeper Coach">
+  <defs>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="nightRoad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="nightCoach" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="65%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <!-- Twilight Highway Sky -->
+  <rect width="1280" height="465" fill="url(#nightSky)"/>
+  <!-- Subtle Foothills Silhouette -->
+  <path d="M0 410 L180 335 L380 390 L610 310 L860 385 L1080 325 L1280 395 L1280 465 L0 465 Z" fill="#0f172a" opacity="0.85"/>
+  <!-- Stars -->
+  <g fill="#e0f2fe" opacity="0.7">
+    <circle cx="140" cy="85" r="2.2"/>
+    <circle cx="290" cy="60" r="1.8"/>
+    <circle cx="480" cy="110" r="2.5"/>
+    <circle cx="720" cy="70" r="2"/>
+    <circle cx="940" cy="95" r="2.2"/>
+    <circle cx="1140" cy="65" r="1.8"/>
+  </g>
+  <!-- Highway Surface -->
+  <rect y="460" width="1280" height="260" fill="url(#nightRoad)"/>
+  <rect y="460" width="1280" height="6" fill="#475569"/>
+  <g fill="#e2e8f0" opacity="0.4">
+    <rect x="80" y="595" width="140" height="8" rx="4"/>
+    <rect x="330" y="595" width="140" height="8" rx="4"/>
+    <rect x="580" y="595" width="140" height="8" rx="4"/>
+    <rect x="830" y="595" width="140" height="8" rx="4"/>
+    <rect x="1080" y="595" width="140" height="8" rx="4"/>
+  </g>
+  <!-- Headlight Beam Cone -->
+  <polygon points="1075,455 1280,415 1280,555 1075,485" fill="url(#beam)"/>
+  <!-- Coach Shadow -->
+  <ellipse cx="620" cy="548" rx="475" ry="26" fill="#000000" opacity="0.65"/>
+  <!-- Multi-Axle Overnight Volvo Coach -->
+  <g transform="translate(150, 200)">
+    <rect x="275" y="-20" width="350" height="24" rx="10" fill="#94a3b8"/>
+    <path d="M26 24 Q26 0 60 0 L875 0 Q926 0 940 50 L954 196 Q958 244 920 256 L910 304 L38 304 Q12 304 12 268 L18 52 Z" fill="url(#nightCoach)"/>
+    <!-- Deep Navy & Cobalt Overnight Livery -->
+    <path d="M14 180 L946 146 L952 228 L12 246 Z" fill="#1e3a8a"/>
+    <path d="M12 244 L950 226 L946 242 L12 258 Z" fill="#f59e0b"/>
+    <!-- Warm Glowing Sleeper Berth Windows (Upper & Lower) -->
+    <g fill="#1e293b">
+      <rect x="52" y="26" width="128" height="52" rx="8"/>
+      <rect x="194" y="26" width="140" height="52" rx="8"/>
+      <rect x="348" y="26" width="140" height="52" rx="8"/>
+      <rect x="502" y="26" width="140" height="52" rx="8"/>
+      <rect x="656" y="26" width="140" height="52" rx="8"/>
+      <rect x="52" y="88" width="128" height="54" rx="8"/>
+      <rect x="194" y="88" width="140" height="54" rx="8"/>
+      <rect x="348" y="88" width="140" height="54" rx="8"/>
+      <rect x="502" y="88" width="140" height="54" rx="8"/>
+      <rect x="656" y="88" width="140" height="54" rx="8"/>
+      <path d="M812 24 L908 24 Q926 24 934 62 L944 142 L812 142 Z"/>
+    </g>
+    <!-- Soft Warm Cabin Reading Lamp Glow -->
+    <g fill="#fde68a" opacity="0.28">
+      <rect x="62" y="34" width="108" height="36" rx="5"/>
+      <rect x="204" y="34" width="120" height="36" rx="5"/>
+      <rect x="358" y="34" width="120" height="36" rx="5"/>
+      <rect x="512" y="34" width="120" height="36" rx="5"/>
+      <rect x="666" y="34" width="120" height="36" rx="5"/>
+      <rect x="204" y="96" width="120" height="38" rx="5"/>
+      <rect x="512" y="96" width="120" height="38" rx="5"/>
+    </g>
+    <text x="84" y="212" fill="#ffffff" font-family="system-ui, sans-serif" font-size="30" font-weight="800" letter-spacing="3">SAGARIKA VOLVO 9600</text>
+    <text x="560" y="210" fill="#fde68a" font-family="system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="2">OVERNIGHT SLEEPER · LIVE GPS</text>
+    <!-- Headlight & Tail -->
+    <rect x="916" y="246" width="32" height="16" rx="6" fill="#fef08a"/>
+    <rect x="14" y="248" width="20" height="24" rx="4" fill="#ef4444"/>
+    <!-- Multi-Axle Wheels (3 Axles) -->
+    <g transform="translate(175, 306)">
+      <circle r="46" fill="#020617"/>
+      <circle r="28" fill="#cbd5e1"/>
+      <circle r="12" fill="#0f172a"/>
+    </g>
+    <g transform="translate(285, 306)">
+      <circle r="46" fill="#020617"/>
+      <circle r="28" fill="#cbd5e1"/>
+      <circle r="12" fill="#0f172a"/>
+    </g>
+    <g transform="translate(775, 306)">
+      <circle r="46" fill="#020617"/>
+      <circle r="28" fill="#cbd5e1"/>
+      <circle r="12" fill="#0f172a"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "name": "Sagarika Express",
+  "description": "Direct digital bus ticket booking and online payment portal for intercity coach travel.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Hind Siliguri", system-ui, sans-serif;
+  --font-sans: "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Curated Executive Maritime Ocean-Teal & Navy brand scale (replaces default web blue) */
+  --color-blue-50: #eef6f8;
+  --color-blue-100: #d6eaef;
+  --color-blue-200: #b0d5df;
+  --color-blue-300: #7bb7c7;
+  --color-blue-400: #4194aa;
+  --color-blue-500: #1d758c;
+  --color-blue-600: #135c70;
+  --color-blue-700: #0d4b5c;
+  --color-blue-800: #0a3a48;
+  --color-blue-900: #082b37;
+  --color-blue-950: #071529;
+
+  /* Executive Navy & Warm Champagne Gold tokens */
+  --color-navy-950: #071529;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #132d50;
+  --color-gold-400: #e5b95c;
+  --color-gold-500: #d4a039;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #f3f6fa;
+    color: #0b1f3a;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes sagarika-notice-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.sagarika-notice-track {
+  display: flex;
+  width: max-content;
+  animation: sagarika-notice-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.sagarika-notice-viewport:hover .sagarika-notice-track,
+.sagarika-notice-viewport:focus-within .sagarika-notice-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sagarika-notice-track {
+    animation: none;
+  }
+}
+
+@media print {
+  @page {
+    margin: 10mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  body.printing-single-ticket .printable-ticket:not(.print-active-ticket),
+  body.printing-single-ticket .printable-ticket:not(.print-active-ticket) * {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  .printable-ticket,
+  .printable-ticket * {
+    visibility: visible;
+  }
+
+  body.printing-single-ticket .printable-ticket.print-active-ticket {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  body:not(.printing-single-ticket) .printable-ticket {
+    position: relative;
+    width: 100%;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 16px;
+  }
+
+  .no-print,
+  .no-print * {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}

@@ -1,0 +1,256 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1: Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTripSeats(data) {
+      let keys = data.keys();
+      return keys.hasAll(['busId', 'journeyDate', 'occupiedSeats', 'updatedAt'])
+        && keys.hasOnly(['busId', 'journeyDate', 'occupiedSeats', 'updatedAt'])
+        && data.busId is string && data.busId.size() > 0 && data.busId.size() <= 40
+        && data.journeyDate is string && data.journeyDate.size() == 10 && data.journeyDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.occupiedSeats is list && data.occupiedSeats.size() <= 60
+        && (data.occupiedSeats.size() == 0 || data.occupiedSeats[0] is string)
+        && data.updatedAt is string && data.updatedAt.size() > 0 && data.updatedAt.size() <= 40;
+    }
+
+    function isValidBookingCore(data) {
+      return data.pnr is string && data.pnr.size() == 10 && data.pnr.matches('^SGK-[0-9]{6}$')
+        && data.transactionId is string && data.transactionId.size() <= 40
+        && data.status is string && data.status in ['pending_confirmation', 'confirmed', 'cancel_requested', 'cancelled']
+        && data.bookedAt is string && data.bookedAt.size() <= 40
+        && data.busId is string && data.busId.size() <= 40
+        && data.busName is string && data.busName.size() <= 100
+        && data.serviceCode is string && data.serviceCode.size() <= 20
+        && data.registrationNumber is string && data.registrationNumber.size() <= 30
+        && data.categoryLabel is string && data.categoryLabel.size() <= 60
+        && data.from is string && data.from.size() <= 60
+        && data.to is string && data.to.size() <= 60
+        && data.journeyDate is string && data.journeyDate.size() == 10 && data.journeyDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.departureTime is string && data.departureTime.size() <= 10
+        && data.arrivalTime is string && data.arrivalTime.size() <= 10
+        && data.boardingPoint is map
+        && data.droppingPoint is map
+        && data.seats is list && data.seats.size() >= 1 && data.seats.size() <= 6 && data.seats[0] is string
+        && data.passengers is list && data.passengers.size() >= 1 && data.passengers.size() <= 6 && data.passengers[0] is map
+        && data.contactPhone is string && data.contactPhone.size() == 10 && data.contactPhone.matches('^[6-9][0-9]{9}$')
+        && data.contactEmail is string && data.contactEmail.size() <= 120
+        && data.paymentMethod is string && data.paymentMethod in ['upi', 'card', 'netbanking', 'cash']
+        && data.paymentDetailLabel is string && data.paymentDetailLabel.size() <= 80
+        && data.fare is map;
+    }
+
+    function isValidBookingOptional(data) {
+      return (!('confirmedAt' in data) || (data.confirmedAt is string && data.confirmedAt.size() <= 40))
+        && (!('cancelRequestedAt' in data) || (data.cancelRequestedAt is string && data.cancelRequestedAt.size() <= 40))
+        && (!('cancelledAt' in data) || (data.cancelledAt is string && data.cancelledAt.size() <= 40))
+        && (!('refundAmount' in data) || (data.refundAmount is number && data.refundAmount >= 0))
+        && (!('refundStatus' in data) || (data.refundStatus is string && data.refundStatus in ['none', 'pending', 'processed']))
+        && (!('smsOptIn' in data) || data.smsOptIn is bool)
+        && (!('smsNotificationRef' in data) || (data.smsNotificationRef is string && data.smsNotificationRef.size() <= 50))
+        && (!('lastEmailEvent' in data) || (data.lastEmailEvent is string && data.lastEmailEvent in ['confirmed', 'cancelled', 'boarded', 'completed']))
+        && (!('lastEmailSentAt' in data) || (data.lastEmailSentAt is string && data.lastEmailSentAt.size() <= 40))
+        && (!('lastEmailDeliveryMode' in data) || (data.lastEmailDeliveryMode is string && data.lastEmailDeliveryMode in ['gmail', 'smtp', 'simulated']))
+        && (!('lastEmailRef' in data) || (data.lastEmailRef is string && data.lastEmailRef.size() <= 60))
+        && (!('rideStatus' in data) || (data.rideStatus is string && data.rideStatus in ['not_boarded', 'boarded', 'completed']))
+        && (!('boardedAt' in data) || (data.boardedAt is string && data.boardedAt.size() <= 40))
+        && (!('rideCompletedAt' in data) || (data.rideCompletedAt is string && data.rideCompletedAt.size() <= 40))
+        && (!('scanCount' in data) || (data.scanCount is int && data.scanCount >= 0 && data.scanCount <= 2))
+        && (!('luggageTags' in data) || (data.luggageTags is list && data.luggageTags.size() <= 6 && (data.luggageTags.size() == 0 || data.luggageTags[0] is map)));
+    }
+
+    function isValidBooking(data) {
+      let keys = data.keys();
+      return keys.hasAll([
+          'pnr', 'transactionId', 'status', 'bookedAt', 'busId', 'busName',
+          'serviceCode', 'registrationNumber', 'categoryLabel', 'from', 'to',
+          'journeyDate', 'departureTime', 'arrivalTime', 'boardingPoint',
+          'droppingPoint', 'seats', 'passengers', 'contactPhone', 'contactEmail',
+          'paymentMethod', 'paymentDetailLabel', 'fare'
+        ])
+        && keys.hasOnly([
+          'pnr', 'transactionId', 'status', 'bookedAt', 'confirmedAt',
+          'cancelRequestedAt', 'cancelledAt', 'refundAmount', 'refundStatus',
+          'busId', 'busName', 'serviceCode', 'registrationNumber', 'categoryLabel',
+          'from', 'to', 'journeyDate', 'departureTime', 'arrivalTime',
+          'boardingPoint', 'droppingPoint', 'seats', 'passengers', 'contactPhone',
+          'contactEmail', 'paymentMethod', 'paymentDetailLabel', 'fare',
+          'smsOptIn', 'smsNotificationRef', 'lastEmailEvent', 'lastEmailSentAt',
+          'lastEmailDeliveryMode', 'lastEmailRef',
+          'rideStatus', 'boardedAt', 'rideCompletedAt', 'scanCount', 'luggageTags'
+        ])
+        && isValidBookingCore(data)
+        && isValidBookingOptional(data);
+    }
+
+    function isValidBookingUpdateTransition(prev, next) {
+      let changed = next.diff(prev).affectedKeys();
+      return prev.status != 'cancelled'
+        && next.pnr == prev.pnr
+        && next.transactionId == prev.transactionId
+        && next.bookedAt == prev.bookedAt
+        && next.busId == prev.busId
+        && next.journeyDate == prev.journeyDate
+        && next.contactPhone == prev.contactPhone
+        && (
+          // Action 1: Owner confirms pending booking (optionally records email/SMS receipt)
+          (prev.status == 'pending_confirmation'
+            && next.status == 'confirmed'
+            && changed.hasOnly([
+              'status', 'confirmedAt', 'smsNotificationRef',
+              'lastEmailEvent', 'lastEmailSentAt', 'lastEmailDeliveryMode', 'lastEmailRef'
+            ]))
+          ||
+          // Action 2: Passenger requests cancellation (only before boarding/completion)
+          ((prev.status == 'pending_confirmation' || prev.status == 'confirmed')
+            && (!('rideStatus' in prev) || prev.rideStatus == 'not_boarded')
+            && next.status == 'cancel_requested'
+            && changed.hasOnly(['status', 'cancelRequestedAt']))
+          ||
+          // Action 3: Owner approves cancellation / cancels booking with refund & email receipt
+          (next.status == 'cancelled'
+            && changed.hasOnly([
+              'status', 'cancelledAt', 'refundAmount', 'refundStatus', 'smsNotificationRef',
+              'lastEmailEvent', 'lastEmailSentAt', 'lastEmailDeliveryMode', 'lastEmailRef'
+            ]))
+          ||
+          // Action 4: Conductor QR Scan #1 — Boarding verification (confirmed & not yet boarded)
+          (prev.status == 'confirmed'
+            && (!('rideStatus' in prev) || prev.rideStatus == 'not_boarded')
+            && next.status == 'confirmed'
+            && next.rideStatus == 'boarded'
+            && next.scanCount == 1
+            && changed.hasOnly(['rideStatus', 'boardedAt', 'scanCount']))
+          ||
+          // Action 5: Conductor QR Scan #2 — Drop-off / Ride Complete (permanently closes single-use QR)
+          (prev.status == 'confirmed'
+            && prev.rideStatus == 'boarded'
+            && next.status == 'confirmed'
+            && next.rideStatus == 'completed'
+            && next.scanCount == 2
+            && changed.hasOnly(['rideStatus', 'rideCompletedAt', 'scanCount']))
+          ||
+          // Action 6: Passenger adds/updates luggage tag IDs & bag tracking statuses
+          (next.status == prev.status
+            && changed.hasOnly(['luggageTags']))
+        );
+    }
+
+    function isValidFoodOrder(data) {
+      let keys = data.keys();
+      return keys.hasAll([
+          'orderId', 'passengerName', 'passengerPhone', 'seatNumber',
+          'busNumber', 'busName', 'journeyDate', 'items', 'totalAmount',
+          'status', 'orderedAt'
+        ])
+        && keys.hasOnly([
+          'orderId', 'pnr', 'passengerName', 'passengerPhone', 'passengerEmail', 'seatNumber',
+          'busNumber', 'busName', 'journeyDate', 'items', 'totalAmount',
+          'paymentMethod', 'paymentStatus', 'upiRef',
+          'notes', 'status', 'orderedAt', 'deliveredAt'
+        ])
+        && data.orderId is string && data.orderId.size() <= 20 && data.orderId.matches('^FD-[0-9]{6}$')
+        && (!('pnr' in data) || (data.pnr is string && data.pnr.size() <= 20))
+        && data.passengerName is string && data.passengerName.size() > 0 && data.passengerName.size() <= 80
+        && data.passengerPhone is string && data.passengerPhone.size() == 10 && data.passengerPhone.matches('^[6-9][0-9]{9}$')
+        && (!('passengerEmail' in data) || (data.passengerEmail is string && data.passengerEmail.size() <= 120))
+        && data.seatNumber is string && data.seatNumber.size() > 0 && data.seatNumber.size() <= 15
+        && data.busNumber is string && data.busNumber.size() > 0 && data.busNumber.size() <= 40
+        && data.busName is string && data.busName.size() > 0 && data.busName.size() <= 100
+        && data.journeyDate is string && data.journeyDate.size() == 10 && data.journeyDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 10 && data.items[0] is map
+        && data.totalAmount is number && data.totalAmount >= 0
+        && (!('paymentMethod' in data) || (data.paymentMethod is string && data.paymentMethod in ['cash', 'upi']))
+        && (!('paymentStatus' in data) || (data.paymentStatus is string && data.paymentStatus in ['paid_upi', 'cash_on_delivery']))
+        && (!('upiRef' in data) || (data.upiRef is string && data.upiRef.size() <= 60))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 160))
+        && data.status is string && data.status in ['ordered', 'delivered']
+        && data.orderedAt is string && data.orderedAt.size() > 0 && data.orderedAt.size() <= 40
+        && (!('deliveredAt' in data) || (data.deliveredAt is string && data.deliveredAt.size() <= 40));
+    }
+
+    function immutableFoodOrderFieldsUnchanged(prev, next) {
+      return next.orderId == prev.orderId
+        && next.passengerPhone == prev.passengerPhone
+        && next.seatNumber == prev.seatNumber
+        && next.busNumber == prev.busNumber
+        && next.totalAmount == prev.totalAmount
+        && next.orderedAt == prev.orderedAt;
+    }
+
+    // Connection check document (read-only health ping)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Public real-time seat occupancy map (zero PII)
+    match /trip_seats/{tripKey} {
+      allow get: if isValidId(tripKey);
+      allow list: if request.query.limit is int && request.query.limit <= 500;
+      allow create: if isValidId(tripKey) && isValidTripSeats(incoming());
+      allow update: if isValidId(tripKey) && isValidTripSeats(incoming())
+        && incoming().busId == existing().busId
+        && incoming().journeyDate == existing().journeyDate
+        && incoming().diff(existing()).affectedKeys().hasOnly(['occupiedSeats', 'updatedAt']);
+    }
+
+    // Bus ticket bookings with strict schema, state transitions, and single-use ride lock
+    match /bookings/{pnr} {
+      allow get: if isValidId(pnr);
+      allow list: if request.query.limit is int && request.query.limit <= 500;
+
+      // Passengers can only create bookings in pending_confirmation state
+      allow create: if isValidId(pnr)
+        && isValidBooking(incoming())
+        && incoming().pnr == pnr
+        && incoming().status == 'pending_confirmation';
+
+      // Strict action-based status transitions with terminal lock on cancelled & completed rides
+      allow update: if isValidId(pnr)
+        && isValidBooking(incoming())
+        && isValidBookingUpdateTransition(existing(), incoming());
+
+      // Owner deletes unnecessary tickets
+      allow delete: if isValidId(pnr);
+    }
+
+    // Onboard passenger food orders with owner delivery confirmation
+    match /food_orders/{orderId} {
+      allow get: if isValidId(orderId);
+      allow list: if request.query.limit is int && request.query.limit <= 500;
+
+      // Passengers create new food orders strictly in 'ordered' state
+      allow create: if isValidId(orderId)
+        && isValidFoodOrder(incoming())
+        && incoming().orderId == orderId
+        && incoming().status == 'ordered';
+
+      // Owner marks an ordered food request as delivered (terminal state)
+      allow update: if isValidId(orderId)
+        && isValidFoodOrder(incoming())
+        && immutableFoodOrderFieldsUnchanged(existing(), incoming())
+        && existing().status == 'ordered'
+        && incoming().status == 'delivered'
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'deliveredAt']);
+
+      // Owner can delete completed/old food orders
+      allow delete: if isValidId(orderId);
+    }
+  }
+}
