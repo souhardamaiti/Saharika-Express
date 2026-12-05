@@ -199,6 +199,11 @@ export function SupportChatbotWidget({ language }: SupportChatbotWidgetProps) {
       }
 
       const contentType = response.headers.get('content-type') || '';
+      if (contentType.includes('text/html')) {
+        throw new Error(
+          'Backend API (/api/chat) is not active on this host. Deploy from GitHub to Netlify (so Netlify Functions run) and set GEMINI_API_KEY in Netlify Environment Variables.'
+        );
+      }
       if (!response.body || !contentType.includes('text/event-stream')) {
         const fallbackJson = (await response.json().catch(() => ({}))) as {
           reply?: unknown;
